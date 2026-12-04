@@ -230,7 +230,7 @@ UCx844/5 are limited to 50 % and wouldn't work.
 | L2 | Boost inductor (20V to SW2) | **220 uH**, SXN SMDRI127-221MT | shielded, 2.0 A Isat, 0.39 ohm |
 | Q6 | Switch (drain SW2, source to Rcs1) | **STN4NF20L** (SOT-223, 200 V, 1 A, 1.35 ohm; C7603336, the same part as Q3) | 0.45 A peak, about 0.15 A RMS: 30 mW on, and 3.2 nC of gate charge switches it in about 10 ns, so switching loss is a few mW. Turn-on is at zero current (DCM) |
 | D2 | Output diode (SW2 to HV) | **ES2D** (SMA, 200 V, 2 A ultrafast) | cathode toward C1. Average current is only tens of mA |
-| C1 | HV output capacitor | **220 uF / 200 V** | Nichicon UCS2D221MHD, 18 x 26.5 mm, 7.5 mm leads |
+| C1 | HV output capacitor | **2 × 100 uF / 200 V in parallel** | shorter than the single 220 uF / 200 V Nichicon (v1); 200 uF total, droop ~25 V instead of ~23 V |
 | C14 | Input decoupling on 20V | **100 uF / 50 V** | at L2 and Q6's source return: it carries stage 2's switching current, so it can't share C7 at stage 1 |
 | **Gate drive** | | | |
 | R54 | U3 OUT to Q6 gate | **100 ohm** | damps ringing and limits the current into Dz1: OUT swings to about 18.5 V, so Dz1 sees about 35 mA each on-time; switches Q6 in about 10 ns |
@@ -312,7 +312,29 @@ that's the failure D3 is there for.
   subharmonic oscillation and no right-half-plane zero.
 - **Loop:** Rz1 + C28 (Type II) give a crossover of about 4-40 Hz across the voltage and load
   range, with 70-90 degrees of phase margin. A slow loop suits a large C1 and a one-pulse load.
-- **C1 droop:** a 100 mA, 50 ms pulse drops it about 23 V.
+- **C1 droop:** a 100 mA, 50 ms pulse drops it about 25 V (200 µF).
+
+```
+C1: 2 × 100 uF / 200 V in parallel
+
+     HV
+      |
+  +---+---+
+  |       |
+ C1a     C1b
+100uF   100uF
+200V    200V
+  |       |
+  +---+---+
+      |
+     GND
+```
+
+Two standard 100 µF / 200 V caps in parallel: **200 µF at 200 V**, shorter than the
+single 220 µF / 200 V Nichicon on the v1 board (18 × 26.5 mm). No balancing
+resistors needed — parallel caps share the same voltage. The bleed chain and D3
+connect across the pair the same way as across a single cap. If 120 µF / 200 V
+caps are available, two of those give 240 µF (droop ~21 V instead of ~25 V).
 
 **D3 and the bleed path, across C1:**
 
@@ -320,7 +342,7 @@ that's the failure D3 is there for.
   HV ----+-------+-------+-----------+-----------+-----------+
          |       |       |           |           |           |
         C1      D3     Rfbt1-3     R57-R59       R32        R27, R28
-      220uF   SMBJ130A  3x 100k     3x 1M       1M         D5, D7
+      200uF   SMBJ130A  3x 100k     3x 1M       1M         D5, D7
       /200V              |           |           |         (HV LED)
          |       |       +-- FB      |         +-- AIN1      |
          |       |       |           |         R33           |
@@ -332,13 +354,13 @@ that's the failure D3 is there for.
 - **D3** clamps HV at about 145-160 V if the feedback loop fails **[verify]**,
   below the 200 V parts' limit, at the cost of a clamp that may overheat if the
   fault persists.
-- **Bleed.** The resistors total 228 k, a 50 s time constant with 220 uF, and the
+- **Bleed.** The resistors total 228 k, a 46 s time constant with 200 uF, and the
   HV LED string adds 0.4-1.4 mA above 24 V. After EN_HV drops, 119 V falls below
-  50 V in about 13 s, below 24 V (D7 goes out) in about 33 s and below 20 V in about
-  42 s; 60 V falls below 20 V in about 32 s.
-- **If a path fails.** Without the LED string it's about 89 s to 20 V. The divider
+  50 V in about 12 s, below 24 V (D7 goes out) in about 30 s and below 20 V in about
+  38 s; 60 V falls below 20 V in about 29 s.
+- **If a path fails.** Without the LED string it's about 81 s to 20 V. The divider
   only drains C1 while Rfbb4 is connected; if that opens, R32, R57-R59 and the LED
-  string still reach 20 V in about 88 s. (A failed-open Rfbt runs the output up to
+  string still reach 20 V in about 80 s. (A failed-open Rfbt runs the output up to
   D3, so that case is covered by the clamp, not the bleed.)
 
 ### 7. Firing and polarity
