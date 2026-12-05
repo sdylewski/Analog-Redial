@@ -1,0 +1,48 @@
+{
+  "version": "v1.4.0",
+  "released": "2026-12-05",
+  "notes": "Touch-tone dialing works with more phones (fix from jerub). Wrong numbers play the three-tone intercept sound, echo cancellation is on by default on new boards, a Wi-Fi signal history and radio options under Diagnostics, and after a router restart boards wait 2 minutes before opening their setup network.",
+  "base": "https://raw.githubusercontent.com/sdylewski/Analog-Redial/firmware/",
+  "images": {
+    "smd4/16MB": {
+      "file": "v1.4.0/smd4-16MB.bin",
+      "size": 2239904,
+      "sha256": "fb910c39d00cc7cf488c0f998d36c49f12b3f932a7968b855821f8fae8d96269"
+    },
+    "smd5/16MB": {
+      "file": "v1.4.0/smd5-16MB.bin",
+      "size": 2239472,
+      "sha256": "0cef544a3b37c858b6d2b5a27dec32ff5c4bdf3bba9b78538ae99c68b6783e63"
+    },
+    "smd6/16MB": {
+      "file": "v1.4.0/smd6-16MB.bin",
+      "size": 2245392,
+      "sha256": "d52983b1ceeeb8a7af37695648ebc0d69dd3eecc388947a0ccbcd6b8299be300"
+    },
+    "smd2/16MB": {
+      "file": "v1.4.0/smd2-16MB.bin",
+      "size": 2218752,
+      "sha256": "9c0be5cfddfe8a1a002510c583866d3d80ef161a2219dffbe31c99a33dcb9cdb"
+    },
+    "smd4/8MB": {
+      "file": "v1.4.0/smd4-8MB.bin",
+      "size": 2239888,
+      "sha256": "8f3bf43754da8cb90b04d41ed64930d2278a1ed4adfba1dcf9bcf4ab291472d8"
+    },
+    "smd5/8MB": {
+      "file": "v1.4.0/smd5-8MB.bin",
+      "size": 2239472,
+      "sha256": "7c009c9093b54751a94f11161608a83085ab2916977165ad22fc972c2c27433b"
+    },
+    "smd6/8MB": {
+      "file": "v1.4.0/smd6-8MB.bin",
+      "size": 2245392,
+      "sha256": "af7df53984870197ba45461976f24c408671d2235014bad2ffbdbde0c2d765fc"
+    },
+    "smd2/8MB": {
+      "file": "v1.4.0/smd2-8MB.bin",
+      "size": 2218752,
+      "sha256": "8b3627d94a8482175b763c461d04c6fbb2999c562ee3a0471664d53b98670b8d"
+    }
+  }
+}
