@@ -1,10 +1,10 @@
 [Home](../README.md) · [1 · Get a board](board.md) · [2 · Parts & assembly](bom.md) · [3 · Flash & test](flashing.md) · [4 · Set up & use](setup.md)
 
-# Board reference: payphone coin board
+# Board reference: Coin Return
 
 > **Built and working with one payphone.** The design and fab files are published
 > ([KiCad project](https://github.com/sdylewski/Analog-Redial/tree/main/PayPhone/Payphone_coin_board_v1)).
-> One board has been built and runs a GTE / Quadrum style payphone: it counts the phone's coins
+> One v1 board has been built and runs a GTE / Quadrum style payphone: it counts the phone's coins
 > and collects and returns them. Other phones and relays haven't been tried yet. Values marked
 > as measured come from that phone; the rest come from datasheets and arithmetic.
 
@@ -14,7 +14,7 @@
 > circuits, and read [Safety first](#safety-first-high-voltage) before you power it. The board is
 > a hobby prototype, uncertified and provided as is: you build and use it at your own risk.
 
-The coin board connects a payphone's coin mechanism to Analog Redial. It does three jobs:
+The Coin Return board connects a payphone's coin mechanism to Analog Redial. It does three jobs:
 
 1. **Fires the coin relay** in either direction, to collect the coins in the hopper or return
    them, from a high voltage made on the board (52-119 V for the HD550002C relay, about 19 V
@@ -26,6 +26,8 @@ The coin board connects a payphone's coin mechanism to Analog Redial. It does th
 
 It plugs into v6's **J11** I²C accessory header. It should also work on any board or
 microcontroller with an I²C bus, 5 V and a 3.0-5.5 V logic supply.
+
+![Coin Return board overview: coin switches, two boost stages, jumper-selectable voltage, and a coin relay driven over I²C from Analog Redial](../PayPhone/docs/pics/coin-return-overview.png)
 
 ## Safety first: high voltage
 
@@ -270,7 +272,7 @@ Fit **J2 or J11** for the relay and **J3 or J12** for the coin switches, not bot
 Estimated cost for 5 boards: about **$40 a board**, delivered to the US with the hand-solder
 parts. An estimate, not a quote.
 
-![The coin board mounted in the payphone's upper housing, wired to the coin switches and the coin relay](pics/coin_board_mounted.jpeg)
+![The coin board mounted in the payphone's upper housing, wired to the coin switches and the coin relay](../PayPhone/docs/pics/coin_board_mounted.jpeg)
 
 *The v1 board mounted in the GTE / Quadrum phone on a 3D-printed bracket, with the coin switch cable (J3) and the relay cable (J2) plugged in.*
 
@@ -348,8 +350,8 @@ errors while the page is open.
 
 ## See also
 
-- [Build the coin board, step by step](build-coin-board.md): the parts to order, which way round each part goes, and the checks before power
-- [Coin board: design, wiring and parts](https://github.com/sdylewski/Analog-Redial/blob/main/PayPhone/docs/coin-board.md): every part value, how each stage works,
+- [Build the Coin Return board (v1), step by step](build-coin-board.md): the parts to order, which way round each part goes, and the checks before power
+- [Coin Return: design, wiring and parts](https://github.com/sdylewski/Analog-Redial/blob/main/PayPhone/docs/coin-board.md): every part value, how each stage works,
   the output stage pin by pin, the parts list and the layout
 - [Payphone project overview](https://github.com/sdylewski/Analog-Redial/blob/main/PayPhone/README.md): the pieces, status, what each known payphone needs,
   and other payphone projects (PhilTel, Futel and more)

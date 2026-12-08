@@ -1,4 +1,4 @@
-# Payphone with Analog Redial
+# Payphone with Analog Redial — Coin Return
 
 <img src="instruction_cards/graphics/analog_redial_logo_blue.svg" alt="Analog Redial" width="420">
 
@@ -19,7 +19,7 @@ collects or returns the coins by firing the phone's coin relay.
 | Doc | Covers |
 |---|---|
 | This one | the project as a whole: what the pieces are, status, payphone types, links |
-| [docs/coin-board.md](docs/coin-board.md) | the coin board: how it works, output stage wiring pin by pin, parts and PCB layout |
+| [docs/coin-board.md](docs/coin-board.md) | the Coin Return board: how it works, output stage wiring pin by pin, parts and PCB layout |
 | [docs/payphone-firmware.md](docs/payphone-firmware.md) | the firmware: the Payphone tab (coin tones, coin required, messages, log) and the coin board's driver |
 
 Public version of the board reference: [docs/hardware-coin-board.md](../docs/hardware-coin-board.md).
@@ -28,8 +28,8 @@ Public version of the board reference: [docs/hardware-coin-board.md](../docs/har
 
 - **Main board:** any Analog Redial board for the Payphone tab (coin required, messages,
   coin tones, the coin counter). The coin board plugs into v6's J11 I²C header.
-- **Coin board** (`Payphone_coin_board_v1/`): makes up to 119 V to fire the coin relay in
-  either direction, reads the 5 / 10 / 25 cent switches, and talks I²C. One built and working.
+- **Coin Return board** (`Payphone_coin_board_v1/`): makes up to 119 V to fire the coin relay in
+  either direction, reads the 5 / 10 / 25 cent switches, and talks I²C. One v1 built and working.
 - **Instruction cards** (`instruction_cards/`): the printed cards for the phone's
   upper and lower panels, and their standard sizes (see its README).
 - **Firmware** (`firmware/components/payphone/`, `coinboard/`): see

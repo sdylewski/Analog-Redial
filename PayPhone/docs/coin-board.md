@@ -1,4 +1,4 @@
-# Payphone coin board: design, wiring and parts
+# Coin Return: design, wiring and parts
 
 **Built and working (v1).** One board was built 2026-11-13 and runs the GTE / Quadrum payphone:
 coin switches, HV at every shunt setting tried (19, 52, 60, 87 and 112 V), collect and return.
@@ -7,7 +7,7 @@ Section 11 has what the first board showed. Items still marked **[verify]** were
 [docs/hardware-coin-board.md](../../docs/hardware-coin-board.md); for the phone and its firmware,
 [README.md](../README.md) and [payphone-firmware.md](payphone-firmware.md).
 
-> ⚠️ **High voltage, up to 119 V DC on a 220 µF capacitor.** Read
+> ⚠️ **High voltage, up to 119 V DC on a 240 µF capacitor.** Read
 > [Safety first](../../docs/hardware-coin-board.md#safety-first-high-voltage) before you build or
 > power the board. It is provided as is.
 
@@ -17,8 +17,8 @@ Section 11 has what the first board showed. Items still marked **[verify]** were
 | [2. Output stage wiring](#part-2-coin-relay-output-stage-what-connects-where) | relay driver, polarity relay and firing switch, pin by pin |
 | [3. Parts and PCB layout](#part-3-parts-and-pcb-layout) | parts list, what JLCPCB places, layout and routing |
 
-The bench measurements of the coin relay and the patent notes are in
-`Scott/coin-return-board.md` (local only, not in git).
+The bench measurements of the coin relay and the patent notes are in a
+local working file (not in git).
 
 
 ## Part 1: Design
@@ -230,7 +230,7 @@ UCx844/5 are limited to 50 % and wouldn't work.
 | L2 | Boost inductor (20V to SW2) | **220 uH**, SXN SMDRI127-221MT | shielded, 2.0 A Isat, 0.39 ohm |
 | Q6 | Switch (drain SW2, source to Rcs1) | **STN4NF20L** (SOT-223, 200 V, 1 A, 1.35 ohm; C7603336, the same part as Q3) | 0.45 A peak, about 0.15 A RMS: 30 mW on, and 3.2 nC of gate charge switches it in about 10 ns, so switching loss is a few mW. Turn-on is at zero current (DCM) |
 | D2 | Output diode (SW2 to HV) | **ES2D** (SMA, 200 V, 2 A ultrafast) | cathode toward C1. Average current is only tens of mA |
-| C1 | HV output capacitor | **2 × 100 uF / 200 V in parallel** | shorter than the single 220 uF / 200 V Nichicon (v1); 200 uF total, droop ~25 V instead of ~23 V |
+| C1 | HV output capacitor | **2 × 120 uF / 200 V in parallel** (Chemi-Con EPAG201ELL121MJ40S) | 240 µF total, droop ~21 V. Or 2 × 100 uF / 200 V (200 µF, ~25 V droop). Shorter than the single 220 µF Nichicon (v1): 10 x 20 mm, 5 mm leads |
 | C14 | Input decoupling on 20V | **100 uF / 50 V** | at L2 and Q6's source return: it carries stage 2's switching current, so it can't share C7 at stage 1 |
 | **Gate drive** | | | |
 | R54 | U3 OUT to Q6 gate | **100 ohm** | damps ringing and limits the current into Dz1: OUT swings to about 18.5 V, so Dz1 sees about 35 mA each on-time; switches Q6 in about 10 ns |
@@ -312,17 +312,17 @@ that's the failure D3 is there for.
   subharmonic oscillation and no right-half-plane zero.
 - **Loop:** Rz1 + C28 (Type II) give a crossover of about 4-40 Hz across the voltage and load
   range, with 70-90 degrees of phase margin. A slow loop suits a large C1 and a one-pulse load.
-- **C1 droop:** a 100 mA, 50 ms pulse drops it about 25 V (200 µF).
+- **C1 droop:** a 100 mA, 50 ms pulse drops it about 21 V (240 µF); about 25 V with 2 × 100 µF.
 
 ```
-C1: 2 × 100 uF / 200 V in parallel
+C1: 2 × 120 uF / 200 V in parallel (Chemi-Con EPAG201ELL121MJ40S)
 
      HV
       |
   +---+---+
   |       |
  C1a     C1b
-100uF   100uF
+120uF   120uF
 200V    200V
   |       |
   +---+---+
@@ -330,11 +330,12 @@ C1: 2 × 100 uF / 200 V in parallel
      GND
 ```
 
-Two standard 100 µF / 200 V caps in parallel: **200 µF at 200 V**, shorter than the
-single 220 µF / 200 V Nichicon on the v1 board (18 × 26.5 mm). No balancing
-resistors needed — parallel caps share the same voltage. The bleed chain and D3
-connect across the pair the same way as across a single cap. If 120 µF / 200 V
-caps are available, two of those give 240 µF (droop ~21 V instead of ~25 V).
+Two 120 µF / 200 V caps in parallel: **240 µF at 200 V**, shorter than the
+single 220 µF / 200 V Nichicon on the v1 board (10 × 20 mm vs 18 × 26.5 mm,
+5 mm lead spacing vs 7.5 mm). No balancing resistors needed — parallel caps
+share the same voltage. The bleed chain and D3 connect across the pair the
+same way as across a single cap. Two 100 µF / 200 V caps work too (200 µF,
+droop ~25 V instead of ~21 V).
 
 **D3 and the bleed path, across C1:**
 
@@ -342,7 +343,7 @@ caps are available, two of those give 240 µF (droop ~21 V instead of ~25 V).
   HV ----+-------+-------+-----------+-----------+-----------+
          |       |       |           |           |           |
         C1      D3     Rfbt1-3     R57-R59       R32        R27, R28
-      200uF   SMBJ130A  3x 100k     3x 1M       1M         D5, D7
+      240uF   SMBJ130A  3x 100k     3x 1M       1M         D5, D7
       /200V              |           |           |         (HV LED)
          |       |       +-- FB      |         +-- AIN1      |
          |       |       |           |         R33           |
@@ -354,13 +355,13 @@ caps are available, two of those give 240 µF (droop ~21 V instead of ~25 V).
 - **D3** clamps HV at about 145-160 V if the feedback loop fails **[verify]**,
   below the 200 V parts' limit, at the cost of a clamp that may overheat if the
   fault persists.
-- **Bleed.** The resistors total 228 k, a 46 s time constant with 200 uF, and the
+- **Bleed.** The resistors total 228 k, a 55 s time constant with 240 uF, and the
   HV LED string adds 0.4-1.4 mA above 24 V. After EN_HV drops, 119 V falls below
-  50 V in about 12 s, below 24 V (D7 goes out) in about 30 s and below 20 V in about
-  38 s; 60 V falls below 20 V in about 29 s.
-- **If a path fails.** Without the LED string it's about 81 s to 20 V. The divider
+  50 V in about 14 s, below 24 V (D7 goes out) in about 36 s and below 20 V in about
+  46 s; 60 V falls below 20 V in about 35 s.
+- **If a path fails.** Without the LED string it's about 97 s to 20 V. The divider
   only drains C1 while Rfbb4 is connected; if that opens, R32, R57-R59 and the LED
-  string still reach 20 V in about 80 s. (A failed-open Rfbt runs the output up to
+  string still reach 20 V in about 96 s. (A failed-open Rfbt runs the output up to
   D3, so that case is covered by the clamp, not the bleed.)
 
 ### 7. Firing and polarity
@@ -726,8 +727,8 @@ so don't name one that way.)
 
 - **Bleed time.** The feedback divider (about 310 k), R32 + R33 (about 1 M), R57-R59
   (3 x 1 M) and the HV LED's string (below) drain C1: 119 V falls below 24 V (D7 out)
-  in about 33 s and below 20 V in about 42 s. Without the LED string it's about 86 s
-  to 20 V; if the divider opens, about 88 s. Still treat C1 as live until D7 is out,
+  in about 36 s and below 20 V in about 46 s. Without the LED string it's about 97 s
+  to 20 V; if the divider opens, about 96 s. Still treat C1 as live until D7 is out,
   or short it through a resistor before touching.
 - **HV indicator (D7).** HV -> R27 33 k -> R28 33 k -> D5 (BZT52C22, cathode to R28) ->
   D7 red 0805 LED -> GND. It lights above about 24 V (22 V zener + LED). With EN_HV low
@@ -797,14 +798,14 @@ LCSC number is in the Note field), so they're left off the JLCPCB BOM and CPL.
 
 | Ref | Function | Part | Notes |
 |---|---|---|---|
-| C5, C7, C14, C20 | 100 uF / 50 V on +5V and 20V | Nichicon UCD1H101MNL1GS (DigiKey) or Ymin VKMD1001H101MV (LCSC C487360), 8 x 10 mm, footprint `CP_Elec_8x10` | aluminium, not polymer or ceramic: C20 needs some ESR to damp the cable |
+| C5, C7, C14, C20 | 100 uF / 50 V on +5V and 20V | **v1:** Nichicon UCD1H101MNL1GS (SMD, 8 x 10 mm, `CP_Elec_8x10`). **v2:** Nichicon UVR1H101MPD (THT radial, 8 mm dia, 3.5 mm leads, `CP_Radial_D8.0mm_P3.50mm`). LCSC alt: Ymin VKMD1001H101MV (C487360) | aluminium, not polymer or ceramic: C20 needs some ESR to damp the cable |
 | F1 | resettable fuse on +5V | Littelfuse 1812L110PR, 1812 | 1.1 A hold, 2.2 A trip |
 
 **Through-hole** (hand-soldered)
 
 | Ref | Function | Part |
 |---|---|---|
-| C1 | 220 uF / 200 V | Nichicon UCS2D221MHD, 18 x 26.5 mm, 7.5 mm leads |
+| C1 | 220 uF / 200 V (v1); 2 x 120 uF / 200 V in parallel (v2) | **v1:** Nichicon UCS2D221MHD, 18 x 26.5 mm, 7.5 mm leads. **v2:** Chemi-Con EPAG201ELL121MJ40S, 10 x 20 mm, 5 mm leads (240 µF total). Or 2 x 100 uF / 200 V (200 µF, droop ~25 V instead of ~21 V) |
 | K1 | DPDT relay, 5 V coil | Panasonic TX2-5V (2 A, 220 VDC switching, 140 mW coil). The Omron G6S-2 DC5 fits the same footprint (`Relay_DPDT_Omron_G6S-2`) |
 | J2 | relay cable | Molex 0026604030, KK 396, 3-pin |
 | J3 | coin switch cable | Molex 0026604040, KK 396, 4-pin |
@@ -849,32 +850,32 @@ I2C pull-ups and decoupling, which is fine at VIO.
 The full list, with LCSC numbers, is
 [`jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv`](../Payphone_coin_board_v1/jlcpcb/production_files/BOM-Payphone_coin_board_v1.csv).
 
-#### Hand-solder parts from DigiKey
+#### Hand-solder parts to purchase (v1) · about $12 from DigiKey + $2 from AliExpress
 
-One board's worth. Check stock and price on the page before ordering.
+One v1 board's worth. DigiKey prices are quantity 1 from the November 2026 order, before
+shipping (about $5). Check stock and price on each page before ordering. For the v2 board's
+parts see [build-coin-board-v2.md](../../docs/build-coin-board-v2.md) (when available).
 
-| Ref | Qty | Part | DigiKey |
-|---|---:|---|---|
-| U3 | 1 | onsemi UC3843BD1R2G, SOIC-8 | [UC3843BD1R2G](https://www.digikey.com/en/products/detail/onsemi/UC3843BD1R2G/921714) |
-| D3 | 1 | Littelfuse SMBJ130A, SMB | [SMBJ130A](https://www.digikey.com/en/products/detail/littelfuse-inc/SMBJ130A/688304) |
-| F1 | 1 | Littelfuse 1812L110PR, 1812 | [1812L110PR](https://www.digikey.com/en/products/detail/littelfuse-inc/1812L110PR/267851) |
-| C5, C7, C14, C20 | 4 | Nichicon UCD1H101MNL1GS, 100 uF 50 V, 8 x 10.5 mm | [UCD1H101MNL1GS](https://www.digikey.com/en/products/detail/nichicon/UCD1H101MNL1GS/2549678) |
-| C1 | 1 | Nichicon UCS2D221MHD, 220 uF 200 V | [UCS2D221MHD](https://www.digikey.com/en/products/detail/nichicon/UCS2D221MHD/4991877) |
-| K1 | 1 | Panasonic TX2-5V | [TX2-5V](https://www.digikey.com/en/products/detail/panasonic-industry/TX2-5V/251803) |
-| J2 | 1 | Molex KK 396 header, 3-pin, plain rectangular polarizing wall (no friction-lock ramp); the earlier 0026604030 has the ramp | [DigiKey search](https://www.digikey.com/en/products/result?keywords=molex%20kk%20396%20header%203%20position) |
-| J3 | 1 | Molex KK 396 header, 4-pin, same wall; the earlier 0026604040 has the ramp | [DigiKey search](https://www.digikey.com/en/products/result?keywords=molex%20kk%20396%20header%204%20position) |
-| J11 (optional) | 1 | 3-pin screw terminal, 5.08 mm pitch (not at DigiKey) | [AliExpress](https://www.aliexpress.us/item/3256809025211496.html) |
-| J1 | 1 | JST B5B-XH-A (or fit J6 instead) | [B5B-XH-A](https://www.digikey.com/en/products/detail/jst-sales-america-inc/B5B-XH-A-LF-SN/1530483) |
-| U4 socket | 1 | Sullins PPTC101LFBN-RC, 1 x 10 female | [PPTC101LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC101LFBN-RC/810149) |
-| J12 (optional) | 1 | KF128-2.54-5P screw terminal (not at DigiKey) | [AliExpress](https://www.aliexpress.us/item/3256801737987839.html) |
-| U4 | 1 | ADS1115 module (not at DigiKey) | [AliExpress](https://www.aliexpress.us/item/3256806547330256.html) |
+| | Qty | Component | DigiKey | AliExpress | Notes |
+|---|---:|---|---|---|---|
+| | 1 | **U3** UC3843BD1R2G, SOIC-8 | [UC3843BD1R2G](https://www.digikey.com/en/products/detail/onsemi/UC3843BD1R2G/921714) $0.71 | | Stage 2 controller. ST's UC3843BD1 is the same. Not the UCC28C43 (20 V VDD max), UC3843AD (14-pin), UC3842 (16 V start) or UC3844/5 (50 % duty) |
+| | 1 | **D3** SMBJ130A, SMB | [SMBJ130A](https://www.digikey.com/en/products/detail/littelfuse-inc/SMBJ130A/688304) $0.57 | | HV clamp TVS |
+| | 1 | **F1** 1812L110PR, 1812 | [1812L110PR](https://www.digikey.com/en/products/detail/littelfuse-inc/1812L110PR/267851) $0.55 | | PTC fuse, 1.1 A hold |
+| | 4 | **C5, C7, C14, C20** 100 uF 50 V, 8 x 10.5 mm SMD | [UCD1H101MNL1GS](https://www.digikey.com/en/products/detail/nichicon/UCD1H101MNL1GS/2549678) $0.58 ea | | Nichicon aluminium electrolytic (v1 SMD). Not polymer or ceramic: C20 needs ESR. **v2 uses THT:** [UVR1H101MPD](https://www.digikey.com/en/products/detail/nichicon/UVR1H101MPD/588848) (8 mm dia, 3.5 mm leads) |
+| | 1 | **C1** 220 uF 200 V, 18 x 26.5 mm, 7.5 mm leads | [UCS2D221MHD](https://www.digikey.com/en/products/detail/nichicon/UCS2D221MHD/4991877) $3.08 | | Nichicon, through-hole. The tallest part on the board. **v2 uses 2 x 120 uF / 200 V instead** |
+| | 1 | **K1** Panasonic TX2-5V, DPDT relay | [TX2-5V](https://www.digikey.com/en/products/detail/panasonic-industry/TX2-5V/251803) $1.95 | | Omron G6S-2 DC5 fits the same footprint |
+| | 1 | **J2** Molex 0026604030, KK 396, 3-pin | [0026604030](https://www.digikey.com/en/products/detail/molex/0026604030/96502) $0.35 | | Coin relay cable. Friction-lock ramp |
+| | 1 | **J3** Molex 0026604040, KK 396, 4-pin | [0026604040](https://www.digikey.com/en/products/detail/molex/0026604040/197447) $0.44 | | Coin switch cable. Friction-lock ramp |
+| | 1 | **J1** JST B5B-XH-A, 5-pin, 2.50 mm | [B5B-XH-A](https://www.digikey.com/en/products/detail/jst-sales-america-inc/B5B-XH-A-LF-SN/1530483) $0.22 | | Main board cable. Or fit J6 (plain pin header) instead |
+| | 1 | **U4 socket** 1 x 10 female header | [PPTC101LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC101LFBN-RC/810149) $0.74 | | Sullins. Optional (U4 is optional) |
+| | 1 | **U4** ADS1115 module | | [ADS1115 module](https://www.aliexpress.us/item/3256806547330256.html) $1.80 | Optional: adds HV, 20 V and current readings |
+| | 1 | **J11** 3-pin screw terminal, 5.08 mm (optional) | | [screw terminals](https://www.aliexpress.us/item/3256809025211496.html) $0.10 | Relay cable alternative to J2. Same listing has 5-pin |
+| | 1 | **J12** KF128-2.54-5P screw terminal (optional) | | [KF128-2.54](https://www.aliexpress.us/item/3256801737987839.html) $0.10 | Coin input alternative to J3, adds coin 4 |
+| | | **J7-J9, J10, J14** pin headers + shunts | | | 2.54 mm, from generic stock |
+| | | **J13** 1 x 3 pin header (optional) | | | Spare analog input |
 
-Also needed: pin headers and shunts for J6-J10, J13 and J14, and the optional screw terminal
-J11 (Phoenix 1715734). J2 and J3 take the phone's own KK 396 plugs.
-
-**U3 substitutes:** ST's UC3843BD1 is the same part. Not substitutes: TI's UCC28C43/UCC38C43
-(20 V absolute maximum VDD, and U3 runs from the 20 V rail), TI's UC3843AD (14-pin), the
-UC3842 (16 V start) and the UC3844/5 (50 % duty limit).
+Also needed: pin headers and shunts for J6-J10, J13 and J14 (from generic stock).
+J2 and J3 take the phone's own KK 396 plugs.
 
 #### Ordering
 
@@ -884,7 +885,7 @@ Upload the files in `../Payphone_coin_board_v1/jlcpcb/production_files/` (gerber
   only with HASL).
 - Four parts carry JLCPCB's Extended-part fee (about $3 each per order): U1, Q3/Q6, L1 and L2.
 - Estimated cost for 5 boards, delivered to the US with tariff and tax: about $130 from
-  JLCPCB, about $70 for the DigiKey parts and $10 for five ADS1115 modules, so **about $40 a
+  JLCPCB, about $12 per board from DigiKey and $2 from AliExpress, so **about $40 a
   board**. An estimate, not a quote.
 
 #### The JLCPCB plugin

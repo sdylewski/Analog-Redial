@@ -1,4 +1,4 @@
-# Ground-start signaling for the payphone coin board
+# Ground-start signaling for the Coin Return board
 
 **Status: planning only.** Nothing here is built or tested. This doc
 captures the design intent so it can be picked up later.
@@ -242,7 +242,7 @@ for coin switch closures (Nickel, Dime, Quarter inputs). The sequence:
 
 ## 7. Scope
 
-**Add to the payphone coin board only.** The main Analog Redial board
+**Add to the Coin Return board only.** The main Analog Redial board
 (home phones) does not need ground start — residential phones are all
 loop start. Implement as a per-line firmware config so it can be toggled
 without a hardware change (the hardware just needs to be present on the
