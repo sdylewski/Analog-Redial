@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This project has moved.** Analog Redial is now at **[github.com/InaccurateLabs/Analog-Redial](https://github.com/InaccurateLabs/Analog-Redial)**. This copy is no longer updated.
+
 [Home](../README.md) · [1 · Get a board](board.md) · [2 · Parts & assembly](bom.md) · [3 · Flash & test](flashing.md) · [4 · Set up & use](setup.md) · [Troubleshooting](troubleshooting.md) · **Three-wire phones**
 
 # Three-wire phones (the bell wire)

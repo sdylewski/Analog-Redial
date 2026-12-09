@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This project has moved.** Analog Redial is now at **[github.com/InaccurateLabs/Analog-Redial](https://github.com/InaccurateLabs/Analog-Redial)**. This copy is no longer updated.
+
 [Home](../README.md) · [4 · Set up & use](setup.md)
 
 # Home Assistant

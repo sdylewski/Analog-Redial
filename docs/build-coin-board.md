@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This project has moved.** Coin Return is now at **[github.com/InaccurateLabs/Coin-Return](https://github.com/InaccurateLabs/Coin-Return)**. This copy is no longer updated.
+
 [Home](../README.md) · [1 · Get a board](board.md) · **2 · Parts & assembly** · [3 · Flash & test](flashing.md) · [4 · Set up & use](setup.md)
 
 # Build the Coin Return board (v1), step by step
