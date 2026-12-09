@@ -21,7 +21,7 @@ extern "C" {
 #endif
 
 #define AUTOUPDATE_MANIFEST_URL \
-    "https://raw.githubusercontent.com/sdylewski/Analog-Redial/firmware/latest.json"
+    "https://raw.githubusercontent.com/InaccurateLabs/Analog-Redial/firmware/latest.json"
 
 typedef struct {
     bool enabled;   /* default false */

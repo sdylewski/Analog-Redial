@@ -38,7 +38,7 @@ static const char *TAG = "autoupdate";
 #define MIN_FREE_HEAP (48 * 1024)
 #define MIN_BLOCK     (20 * 1024)
 /* Images may only come from the project's own firmware branch. */
-#define TRUSTED_PREFIX "https://raw.githubusercontent.com/sdylewski/Analog-Redial/firmware/"
+#define TRUSTED_PREFIX "https://raw.githubusercontent.com/InaccurateLabs/Analog-Redial/firmware/"
 
 volatile uint32_t g_autoupdate_progress;
 

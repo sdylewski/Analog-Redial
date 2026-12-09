@@ -1174,7 +1174,7 @@ static int append_page_head(char *buf, size_t cap, int off, const char *page_tit
     board_language_get(cur_lang, sizeof(cur_lang));
     /* Docs (GitHub) and support/community (Discord) pills with logo icons. */
     off = appendf(buf, cap, off,
-        "<a class=\"pill\" href=\"https://github.com/sdylewski/Analog-Redial\" "
+        "<a class=\"pill\" href=\"https://github.com/InaccurateLabs/Analog-Redial\" "
         "target=\"_blank\" rel=\"noopener\" title=\"Project on GitHub: docs, source and issues\">"
         "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"%s\"/></svg>GitHub</a>"
         "<a class=\"pill\" href=\"https://discord.gg/zEZkqfcxqE\" "
@@ -5651,7 +5651,7 @@ static const char DTMF_TEST_JS[] =
 "var m=d.verdict=='good'?DT.good:d.verdict=='tuned'?DT.tuned:d.verdict=='partial'?DT.partial:DT.none;"
 "if(!d.can_save&&dtLast=='saved')m=DT.saved;if(d.clipped)m+=' '+DT.clip;if(!d.report)m+=' '+DT.nosave;dtEl('dtmsg').textContent=m;"
 "var s=dtSummary(d),su=encodeURIComponent('Touch-tone test report ('+d.verdict+')'),bo=encodeURIComponent(s);"
-"var g=dtEl('dtissue');dtShow('dtissue',d.report);g.href='https://github.com/sdylewski/Analog-Redial/issues/new?title='+su+'&body='+bo;}"
+"var g=dtEl('dtissue');dtShow('dtissue',d.report);g.href='https://github.com/InaccurateLabs/Analog-Redial/issues/new?title='+su+'&body='+bo;}"
 "function dtPoll(){clearTimeout(dtT);fetch('/api/dtmf_test').then(function(r){return r.json();}).then(function(d){"
 "var run=d.state=='running',work=d.state=='analyzing';dtShow('dtkey',run);dtShow('dtskip',run);dtShow('dtstop',run);"
 "dtShow('dtstart',!run&&!work);"
@@ -7134,7 +7134,7 @@ static int append_diag_tab(char *buf, size_t cap, int off)
                      "and note where the bell is clearly loudest. If that isn't 20 Hz, the ringer is "
                      "tuned to it. Ring that frequency alone to confirm, then press Save for this line. "
                      "Still no luck? See the "
-                     "<a href=\"https://github.com/sdylewski/Analog-Redial/blob/main/docs/troubleshooting.md#a-phone-wont-ring\" "
+                     "<a href=\"https://github.com/InaccurateLabs/Analog-Redial/blob/main/docs/troubleshooting.md#a-phone-wont-ring\" "
                      "target=\"_blank\" rel=\"noopener\">troubleshooting guide</a>. "
                      "&#9888; Don't touch tip/ring while it rings."),
             tl_opts,
@@ -9885,7 +9885,7 @@ static int append_coinboard_bringup_card(char *buf, size_t cap, int off)
         "one before going on. Start with <b>J14 off</b> and <b>no coin relay</b> connected. "
         "Step 1 works without ticking \"A coin board is connected\"; the rest need it. "
         "<span class=\"warn-text\">From step 4 on the board makes high voltage: read the "
-        "<a href=\"https://github.com/sdylewski/Analog-Redial/blob/main/docs/hardware-coin-board.md"
+        "<a href=\"https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/hardware-coin-board.md"
         "#safety-first-high-voltage\" target=\"_blank\" rel=\"noopener\">safety notes</a> first.</span></p>"
         "%s"
         "<label style=\"display:block;margin:10px 0\"><input type=\"checkbox\" id=\"cbbench\"%s> <b>Bench test mode</b>: "
@@ -10092,7 +10092,7 @@ static int append_payphone_type_card(char *buf, size_t cap, int off, const payph
         "<label>2. What handles the coins <select name=\"inside\" id=\"ppi\"></select></label>"
         "<p class=\"hint\" id=\"ppiab\"></p>"
         "<label id=\"ppcb\"><input type=\"checkbox\" name=\"cb\" value=\"1\"%s> A coin board is installed "
-        "(<a href=\"https://github.com/sdylewski/Analog-Redial/blob/main/docs/hardware-coin-board.md\" "
+        "(<a href=\"https://github.com/InaccurateLabs/Coin-Return/blob/main/docs/hardware-coin-board.md\" "
         "target=\"_blank\" rel=\"noopener\">the coin board</a>)</label>"
         "<div class=\"toolbar sub\"><button type=\"submit\" class=\"primary\">Use these settings</button></div></form>",
         b.enabled ? " checked" : "");
@@ -10400,7 +10400,7 @@ static int append_payphone_tab(char *buf, size_t cap, int off, const char *sub)
             "<div class=\"card\"><h2>Coin board</h2>"
             "<p class=\"warn-text\"><b>Danger, high voltage:</b> the coin board makes up to 119 V DC "
             "and can injure or kill. Only use it if you have experience with high-voltage "
-            "electronics, and read the <a href=\"https://github.com/sdylewski/Analog-Redial/blob/main/"
+            "electronics, and read the <a href=\"https://github.com/InaccurateLabs/Coin-Return/blob/main/"
             "docs/hardware-coin-board.md#safety-first-high-voltage\" target=\"_blank\" "
             "rel=\"noopener\">safety documentation</a> first.</p>"
             "<p class=\"hint\">It reads the phone's coin switches and fires its coin relay to collect or "

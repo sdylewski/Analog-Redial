@@ -26,7 +26,7 @@ extern "C" {
 #endif
 
 #define WEATHER_PACK_NAME "weather_en.pak"
-#define WEATHER_PACK_BASE "https://raw.githubusercontent.com/sdylewski/Analog-Redial/main/firmware/assets/weather/"
+#define WEATHER_PACK_BASE "https://raw.githubusercontent.com/InaccurateLabs/Analog-Redial/main/firmware/assets/weather/"
 #define WEATHER_PLACE_MAX 64
 
 /* What the report includes (weather_cfg_t.parts). */

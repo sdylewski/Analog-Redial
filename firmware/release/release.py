@@ -42,7 +42,7 @@ FIRMWARE = HERE.parent
 REPO = FIRMWARE.parent
 OUT = HERE / "out"
 
-REPO_SLUG = "sdylewski/Analog-Redial"
+REPO_SLUG = "InaccurateLabs/Analog-Redial"
 RAW_BASE = f"https://raw.githubusercontent.com/{REPO_SLUG}/firmware/"
 
 # image id (what the firmware reports as BOARD_IMAGE_ID) -> sdkconfig overlay.

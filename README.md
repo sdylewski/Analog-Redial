@@ -1,3 +1,11 @@
+> [!IMPORTANT]
+> ## This project has moved
+> **Analog Redial is now at [github.com/InaccurateLabs/Analog-Redial](https://github.com/InaccurateLabs/Analog-Redial)**
+> (docs: [https://inaccuratelabs.github.io/Analog-Redial/](https://inaccuratelabs.github.io/Analog-Redial/)).
+> The payphone coin board is now its own project,
+> [Coin Return](https://github.com/InaccurateLabs/Coin-Return).
+> This repository is no longer updated. Please use the new one for code, docs, issues and firmware updates.
+
 **Home** · [1 · Get a board](docs/board.md) · [2 · Parts & assembly](docs/bom.md) · [3 · Flash & test](docs/flashing.md) · [4 · Set up & use](docs/setup.md)
 
 <h1 align="center">
